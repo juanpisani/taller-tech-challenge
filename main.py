@@ -27,9 +27,11 @@ class TestMiniVenmo(unittest.TestCase):
 
     def test_friendship_and_feed(self):
         self.bobby.add_friend(self.carol)
+        self.bobby.pay(self.carol, 1.0, "Coffee")
 
         feed = self.app.render_feed()
         self.assertIn("Bobby and Carol are now friends", feed)
+        self.assertIn("Bobby paid Carol 1.0 for Coffee with USER_BALANCE", feed)
 
 
 

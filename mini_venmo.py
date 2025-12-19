@@ -6,7 +6,7 @@ class MiniVenmo:
         self.users = {}
         self.global_feed = []
 
-    def create_user(self, username, balance=0.0):
+    def create_user(self, username: str, balance: float=0.0):
         if username in self.users:
             # maybe just log/return and not raise errors
             raise ValueError('User already exists')
